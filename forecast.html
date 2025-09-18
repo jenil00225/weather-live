@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherApp - 7-Day Forecast</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-cloud-sun"></i>
+                <span>WeatherApp</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="forecast.html" class="nav-link active">Forecast</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" id="profile-link">Profile</a>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <button id="theme-toggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Forecast Search Section -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-card">
+                    <h1 class="search-title">7-Day Weather Forecast</h1>
+                    <p class="search-subtitle">Get detailed weather forecast for the next week</p>
+                    
+                    <div class="search-form">
+                        <div class="input-group">
+                            <input type="text" id="forecast-city-input" placeholder="Enter city name..." class="city-input">
+                            <button id="forecast-search-btn" class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="forecast-error-message"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7-Day Chart Section -->
+        <section class="chart-section" id="chart-section" style="display: none;">
+            <div class="container">
+                <div class="chart-card">
+                    <h2 class="chart-title">Temperature Trend (7 Days)</h2>
+                    <div class="chart-container">
+                        <canvas id="temperatureChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Forecast Cards -->
+        <section class="daily-forecast-section" id="daily-forecast-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Daily Forecast</h2>
+                <div class="daily-forecast-grid" id="daily-forecast-grid">
+                    <!-- Daily forecast cards will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Hourly Forecast Section -->
+        <section class="hourly-forecast-section" id="hourly-forecast-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">24-Hour Forecast</h2>
+                <div class="hourly-forecast-container">
+                    <div class="hourly-forecast-scroll" id="hourly-forecast-scroll">
+                        <!-- Hourly forecast cards will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="forecast-loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading forecast data...</p>
+        </div>
+    </main>
+
+    <!-- Background Animation -->
+    <div class="background-animation" id="background-animation">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="forecast.js"></script>
+</body>
+</html>
